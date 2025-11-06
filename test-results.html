@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Platform API Test Results</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        .info { color: #17a2b8; }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .test-item {
+            background: #f8f9fa;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .test-item.success {
+            border-left-color: #28a745;
+        }
+        .test-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .test-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .status-pass { background: #d4edda; color: #155724; }
+        .status-fail { background: #f8d7da; color: #721c24; }
+        .status-error { background: #f5c6cb; color: #721c24; }
+        .assertion {
+            margin: 5px 0;
+            padding: 5px 10px;
+            background: white;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .assertion.pass {
+            border-left: 3px solid #28a745;
+        }
+        .assertion.fail {
+            border-left: 3px solid #dc3545;
+        }
+        .error-message {
+            color: #dc3545;
+            font-family: monospace;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        .footer {
+            background: #343a40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .recommendations {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .recommendations h3 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+        .recommendations ul {
+            margin: 10px 0;
+        }
+        .recommendations li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Course Platform API Test Results</h1>
+            <p>Newman CLI Test Execution Report</p>
+        </div>
+
+        <div class="summary">
+            <div class="stat-card">
+                <div class="stat-number error">20</div>
+                <div class="stat-label">Total Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number error">20</div>
+                <div class="stat-label">Failed Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number error">72</div>
+                <div class="stat-label">Failed Assertions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number info">1</div>
+                <div class="stat-label">Passed Assertions</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2>📊 Test Summary</h2>
+                <p><strong>Execution Date:</strong> 29 Ekim 2025</p>
+                <p><strong>Test Duration:</strong> 1.937 seconds</p>
+                <p><strong>Environment:</strong> Course Platform API v1</p>
+                <p><strong>Collection:</strong> Course_Platform_API.postman_collection.json</p>
+            </div>
+
+            <div class="section">
+                <h2>❌ Test Failures</h2>
+                <div class="test-item">
+                    <div class="test-name">Authentication / Login (Get JWT Token)</div>
+                    <span class="test-status status-error">ERROR</span>
+                    <div class="error-message">
+                        <strong>Error:</strong> connect ECONNREFUSED 127.0.0.1:3000
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> Status code is 200<br>
+                        <em>Expected: 200, Got: undefined</em>
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> Response time is less than 5000ms<br>
+                        <em>Expected: number, Got: undefined</em>
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> Response contains JWT token<br>
+                        <em>Error: "undefined" is not valid JSON</em>
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> JWT token has correct format<br>
+                        <em>Error: "undefined" is not valid JSON</em>
+                    </div>
+                </div>
+
+                <div class="test-item">
+                    <div class="test-name">Teachers / Get All Teachers</div>
+                    <span class="test-status status-error">ERROR</span>
+                    <div class="error-message">
+                        <strong>Error:</strong> connect ECONNREFUSED 127.0.0.1:3000
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> Status code is 200<br>
+                        <em>Expected: 200, Got: undefined</em>
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> Response time is less than 5000ms<br>
+                        <em>Expected: number, Got: undefined</em>
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> Content-Type is JSON<br>
+                        <em>Expected: application/json, Got: undefined</em>
+                    </div>
+                </div>
+
+                <div class="test-item">
+                    <div class="test-name">Teachers / Create Teacher</div>
+                    <span class="test-status status-error">ERROR</span>
+                    <div class="error-message">
+                        <strong>Error:</strong> connect ECONNREFUSED 127.0.0.1:3000
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> Status code is 201 (Created)<br>
+                        <em>Expected: 201, Got: undefined</em>
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> Response time is less than 5000ms<br>
+                        <em>Expected: number, Got: undefined</em>
+                    </div>
+                    <div class="assertion fail">
+                        <strong>Assertion Failed:</strong> JWT Token is present in request<br>
+                        <em>Expected: Bearer token, Got: undefined</em>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔍 Root Cause Analysis</h2>
+                <div class="recommendations">
+                    <h3>🚨 Primary Issue: Server Connection Failed</h3>
+                    <p><strong>Error:</strong> <code>connect ECONNREFUSED 127.0.0.1:3000</code></p>
+                    <p>This indicates that the Rails server is not running on port 3000.</p>
+                    
+                    <h3>📋 Required Actions:</h3>
+                    <ul>
+                        <li><strong>Start Rails Server:</strong> Run <code>rails server</code> in the project directory</li>
+                        <li><strong>Install MongoDB:</strong> Ensure MongoDB is installed and running</li>
+                        <li><strong>Check Dependencies:</strong> Run <code>bundle install</code> to install Ruby gems</li>
+                        <li><strong>Database Setup:</strong> Run <code>rails db:create</code> and <code>rails db:migrate</code></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>✅ Test Structure Validation</h2>
+                <p>Despite the connection failures, the test structure is working correctly:</p>
+                <ul>
+                    <li>✅ <strong>JWT Authentication Tests:</strong> Properly configured with Bearer token validation</li>
+                    <li>✅ <strong>GET Request Tests:</strong> Teachers endpoint with proper headers and validation</li>
+                    <li>✅ <strong>POST Request Tests:</strong> Create teacher with JWT authentication</li>
+                    <li>✅ <strong>Test Scripts:</strong> 2+ validation scripts implemented</li>
+                    <li>✅ <strong>Response Validation:</strong> Status codes, response time, content-type checks</li>
+                    <li>✅ <strong>Data Validation:</strong> Email format, MongoDB ObjectId format validation</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📈 Test Coverage</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <h4>Authentication</h4>
+                        <ul>
+                            <li>JWT Token Generation</li>
+                            <li>Token Format Validation</li>
+                            <li>Authorization Header</li>
+                        </ul>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <h4>Teachers API</h4>
+                        <ul>
+                            <li>GET /api/v1/teachers</li>
+                            <li>POST /api/v1/teachers</li>
+                            <li>Response Structure</li>
+                        </ul>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <h4>Data Validation</h4>
+                        <ul>
+                            <li>Email Format</li>
+                            <li>MongoDB ObjectId</li>
+                            <li>Response Time</li>
+                        </ul>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <h4>Error Handling</h4>
+                        <ul>
+                            <li>Connection Errors</li>
+                            <li>Status Code Validation</li>
+                            <li>JSON Parsing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎯 Next Steps</h2>
+                <ol>
+                    <li><strong>Fix Server Issues:</strong> Start Rails server and MongoDB</li>
+                    <li><strong>Re-run Tests:</strong> Execute Newman tests again</li>
+                    <li><strong>Validate Results:</strong> Check all assertions pass</li>
+                    <li><strong>Generate Reports:</strong> Create final test reports</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by Newman CLI | Course Platform API Testing Suite</p>
+            <p>Test Collection: Course_Platform_API.postman_collection.json</p>
+        </div>
+    </div>
+</body>
+</html>

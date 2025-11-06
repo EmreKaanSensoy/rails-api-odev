@@ -6,8 +6,19 @@ class Api::V1::CoursesController < ApplicationController
   def index
     @courses = Course.all
     
-    # İlişkili öğretmeni de JSON'a dahil et
-    render json: @courses.to_json(include: :teacher)
+    # İlişkili öğretmeni de JSON'a dahil et ve _id'yi id'ye çevir
+    courses_json = @courses.map do |course|
+      course_hash = course.as_json(include: :teacher)
+      # _id'yi id'ye çevir
+      course_hash['id'] = course_hash.delete('_id') if course_hash['_id']
+      # Teacher'ın da _id'sini id'ye çevir
+      if course_hash['teacher'] && course_hash['teacher']['_id']
+        course_hash['teacher']['id'] = course_hash['teacher'].delete('_id')
+      end
+      course_hash
+    end
+    
+    render json: courses_json
   end
 
   # GET /api/v1/courses/1

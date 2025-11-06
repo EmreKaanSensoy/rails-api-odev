@@ -1,0 +1,480 @@
+[
+  {
+    "description": "  As a course platform user\n  I want to create a new course\n  So that I can offer courses to students",
+    "elements": [
+      {
+        "description": "",
+        "id": "create-course;user-creates-a-new-course-successfully",
+        "keyword": "Scenario",
+        "line": 6,
+        "name": "User creates a new course successfully",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "I am on the courses page",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1435499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "I click the \"Create Course\" button",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 298200
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "Field",
+                      "Value"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "Title",
+                      "Introduction to Testing"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "Description",
+                      "Learn BDD with Cucumber"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "Teacher",
+                      "Dr. Test Teacher"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I fill in the course form with:",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 451200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "I submit the course form",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 165899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 15,
+            "name": "I should see a success message",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:71"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 974800,
+              "error_message": "AssertionError\n    + expected - actual\n\n    -0\n    +999\n\n    at World.<anonymous> (C:\\Users\\Emre Kaan\\Desktop\\course_platform_api\\features\\step_definitions\\course_steps.js:74:42)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "the course \"Introduction to Testing\" should appear in the courses list",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:78"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "create-course;user-creates-a-course-with-different-data",
+        "keyword": "Scenario Outline",
+        "line": 30,
+        "name": "User creates a course with different data",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "I am on the courses page",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 106500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "I click the \"Create Course\" button",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 85899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 21,
+            "name": "I fill in the course title with \"Advanced JavaScript\"",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:38"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 152999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "I fill in the course description with \"Master JS concepts\"",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 320699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "I select teacher \"Dr. JS Expert\"",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 225900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "I submit the course form",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 222299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 25,
+            "name": "I should see a success message",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:71"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 316299,
+              "error_message": "AssertionError\n    + expected - actual\n\n    -0\n    +999\n\n    at World.<anonymous> (C:\\Users\\Emre Kaan\\Desktop\\course_platform_api\\features\\step_definitions\\course_steps.js:74:42)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 26,
+            "name": "the course \"Advanced JavaScript\" should appear in the courses list",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:78"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "create-course;user-creates-a-course-with-different-data",
+        "keyword": "Scenario Outline",
+        "line": 31,
+        "name": "User creates a course with different data",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "I am on the courses page",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 87800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "I click the \"Create Course\" button",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 90199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 21,
+            "name": "I fill in the course title with \"Python for Beginners\"",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:38"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 64799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "I fill in the course description with \"Learn Python basics\"",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 53199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "I select teacher \"Prof. Python\"",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 67100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "I submit the course form",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 160399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 25,
+            "name": "I should see a success message",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:71"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 158799,
+              "error_message": "AssertionError\n    + expected - actual\n\n    -0\n    +999\n\n    at World.<anonymous> (C:\\Users\\Emre Kaan\\Desktop\\course_platform_api\\features\\step_definitions\\course_steps.js:74:42)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 26,
+            "name": "the course \"Python for Beginners\" should appear in the courses list",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:78"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "create-course;user-creates-a-course-with-different-data",
+        "keyword": "Scenario Outline",
+        "line": 32,
+        "name": "User creates a course with different data",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 19,
+            "name": "I am on the courses page",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:11"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 90899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "I click the \"Create Course\" button",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 64400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 21,
+            "name": "I fill in the course title with \"Web Development Bootcamp\"",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:38"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 67900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "I fill in the course description with \"Full stack development\"",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 47900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "I select teacher \"Dr. Web Master\"",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 48499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "I submit the course form",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 81299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 25,
+            "name": "I should see a success message",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:71"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 171599,
+              "error_message": "AssertionError\n    + expected - actual\n\n    -0\n    +999\n\n    at World.<anonymous> (C:\\Users\\Emre Kaan\\Desktop\\course_platform_api\\features\\step_definitions\\course_steps.js:74:42)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 26,
+            "name": "the course \"Web Development Bootcamp\" should appear in the courses list",
+            "match": {
+              "location": "features\\step_definitions\\course_steps.js:78"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "create-course",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Create Course",
+    "tags": [],
+    "uri": "features\\create_course.feature"
+  }
+]

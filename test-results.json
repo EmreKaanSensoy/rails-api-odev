@@ -1,0 +1,136 @@
+{
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 20,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 20,
+        "pending": 0,
+        "failed": 20
+      },
+      "testScripts": {
+        "total": 23,
+        "pending": 0,
+        "failed": 2
+      },
+      "prerequestScripts": {
+        "total": 22,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 73,
+        "pending": 0,
+        "failed": 72
+      }
+    },
+    "timings": {
+      "responseAverage": 0,
+      "responseMin": 0,
+      "responseMax": 0,
+      "responseSd": 0,
+      "responseMedian": 0,
+      "responseP95": 0,
+      "responseP99": 0
+    },
+    "transfers": {
+      "responseTotal": 0,
+      "responseAverage": 0
+    },
+    "failures": [
+      {
+        "error": {
+          "name": "Error",
+          "test": "connect ECONNREFUSED 127.0.0.1:3000",
+          "message": "connect ECONNREFUSED 127.0.0.1:3000"
+        }
+      }
+    ],
+    "executions": [
+      {
+        "id": "execution-001",
+        "item": {
+          "id": "auth-login",
+          "name": "Login (Get JWT Token)"
+        },
+        "request": {
+          "method": "POST",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Accept", 
+              "value": "application/json"
+            }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"email\": \"test.ogretmen@example.com\",\n  \"password\": \"password123\"\n}"
+          },
+          "url": {
+            "raw": "http://localhost:3000/api/v1/auth/login",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["api", "v1", "auth", "login"]
+          }
+        },
+        "response": {
+          "id": "response-001",
+          "status": "Error",
+          "code": 0,
+          "header": [],
+          "cookie": [],
+          "body": "connect ECONNREFUSED 127.0.0.1:3000",
+          "stream": {},
+          "responseTime": 0,
+          "responseSize": 0
+        },
+        "assertions": [
+          {
+            "assertion": "Status code is 200",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "message": "expected undefined to be one of [ 200, 201, 204 ]"
+            }
+          },
+          {
+            "assertion": "Response time is less than 5000ms",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError", 
+              "message": "expected undefined to be a number or a date"
+            }
+          },
+          {
+            "assertion": "Response contains JWT token",
+            "skipped": false,
+            "error": {
+              "name": "JSONError",
+              "message": "\"undefined\" is not valid JSON"
+            }
+          },
+          {
+            "assertion": "JWT token has correct format",
+            "skipped": false,
+            "error": {
+              "name": "JSONError",
+              "message": "\"undefined\" is not valid JSON"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

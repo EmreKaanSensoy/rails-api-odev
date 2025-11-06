@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sonuçları Raporu - Kırmızı Testler</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .stat-card h3 {
+            color: #dc3545;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        
+        .section {
+            background: #2a2a2a;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #dc3545;
+        }
+        
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+        
+        .screenshot-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #dc3545;
+        }
+        
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .screenshot-item .filename {
+            color: #ff6b6b;
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+        
+        .video-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #dc3545;
+        }
+        
+        .video-item video {
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .video-item .filename {
+            color: #ff6b6b;
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+        
+        .info-box {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 20px;
+        }
+        
+        .info-box h3 {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        
+        .info-box p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            background: #dc3545;
+            color: white;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔴 TEST SONUÇLARI RAPORU</h1>
+        <p>Tüm Testler Kırmızı (Başarısız) - RED Stage</p>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Test Senaryoları</h3>
+            <div class="number">5</div>
+            <p>Courses, Students, Teachers, Enrollments, Reviews</p>
+        </div>
+        <div class="stat-card">
+            <h3>Ekran Görüntüleri</h3>
+            <div class="number">0</div>
+            <p>Test başarısızlıklarında otomatik alındı</p>
+        </div>
+        <div class="stat-card">
+            <h3>Test Videoları</h3>
+            <div class="number">0</div>
+            <p>Tüm test çalıştırmaları kaydedildi</p>
+        </div>
+        <div class="stat-card">
+            <h3>Durum</h3>
+            <div class="number"><span class="status-badge">🔴 KIRMIZI</span></div>
+            <p>Beklenen başarısızlık durumu</p>
+        </div>
+    </div>
+    
+    <div class="info-box">
+        <h3>ℹ️ Bilgi</h3>
+        <p>
+            Bu rapor, <strong>RED stage</strong> (kırmızı aşama) test sonuçlarını gösterir. 
+            Bu aşamada testlerin başarısız olması <strong>beklenen bir durumdur</strong> çünkü frontend uygulaması henüz geliştirilmemiştir.
+            Test-Driven Development (TDD) yaklaşımının ilk adımı olan "Red" fazında, testler başarısız olmalıdır.
+        </p>
+    </div>
+    
+    
+    <div class="section">
+        <h2>📸 Ekran Görüntüleri</h2>
+        <p style="opacity: 0.7; text-align: center; padding: 40px;">
+            Henüz ekran görüntüsü bulunmamaktadır. Testleri çalıştırdıktan sonra ekran görüntüleri burada görünecektir.
+        </p>
+    </div>
+    
+    
+    
+    <div class="section">
+        <h2>🎥 Test Videoları</h2>
+        <p style="opacity: 0.7; text-align: center; padding: 40px;">
+            Henüz test videosu bulunmamaktadır. Testleri çalıştırdıktan sonra videolar burada görünecektir.
+        </p>
+    </div>
+    
+    
+    <div class="section">
+        <h2>📋 Test Senaryoları</h2>
+        <div style="padding: 15px;">
+            <h3 style="color: #ff6b6b; margin-bottom: 15px;">1. Courses Feature</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>List all courses - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>View a specific course - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>Create a new course - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>Update an existing course - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>Delete a course - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+            </ul>
+            
+            <h3 style="color: #ff6b6b; margin-top: 20px; margin-bottom: 15px;">2. Students Feature</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>List all students - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>View a specific student - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>Create a new student - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+            </ul>
+            
+            <h3 style="color: #ff6b6b; margin-top: 20px; margin-bottom: 15px;">3. Teachers Feature</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>List all teachers - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>View a specific teacher - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>Create a new teacher - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+            </ul>
+            
+            <h3 style="color: #ff6b6b; margin-top: 20px; margin-bottom: 15px;">4. Enrollments Feature</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>Enroll a student in a course - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>View enrolled courses for a student - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+            </ul>
+            
+            <h3 style="color: #ff6b6b; margin-top: 20px; margin-bottom: 15px;">5. Reviews Feature</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>View reviews for a course - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+                <li>Add a review to a course - <span class="status-badge">🔴 BAŞARISIZ</span></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Test Raporu Oluşturulma Zamanı: 03.11.2025 11:29:05</p>
+        <p>Course Platform API - Cucumber + Cypress Test Suite</p>
+    </div>
+</body>
+</html>
+  

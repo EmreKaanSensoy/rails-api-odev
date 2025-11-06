@@ -1,0 +1,32 @@
+{
+  "id": "course-platform-env",
+  "name": "Course Platform Environment",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1",
+      "enabled": true
+    },
+    {
+      "key": "teacher_id",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "student_id",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "course_id",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

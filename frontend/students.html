@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Course Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">📚 Course Platform</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Courses</a></li>
+                <li><a href="students.html" class="active">Students</a></li>
+                <li><a href="teachers.html">Teachers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div id="students-page" class="page active">
+            <div class="page-header">
+                <h2>Students</h2>
+                <button class="btn btn-primary" onclick="showCreateStudentForm()">+ Create Student</button>
+            </div>
+
+            <div id="create-student-form" class="form-container" style="display: none;">
+                <h3>Create New Student</h3>
+                <form id="student-form" onsubmit="handleCreateStudent(event)">
+                    <div class="form-group">
+                        <label for="student-name">Name</label>
+                        <input type="text" id="student-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-email">Email</label>
+                        <input type="email" id="student-email" name="email" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Student</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideCreateStudentForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="student-detail" class="detail-container" style="display: none;">
+                <h3 data-cy="student-name">Student Details</h3>
+                <p data-cy="student-email"></p>
+                <div data-cy="enrolled-courses">
+                    <h4>Enrolled Courses</h4>
+                    <ul></ul>
+                </div>
+                <button class="btn btn-secondary" onclick="hideStudentDetail()">Back to List</button>
+            </div>
+
+            <div id="students-list" class="card-grid">
+                <!-- Students will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="message-container"></div>
+
+    <script src="api.js"></script>
+    <script src="students.js"></script>
+</body>
+</html>
+
